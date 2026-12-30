@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-motion="full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.devnet.solana.com https://solana-rpc.publicnode.com https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>FOLIO // 2026 — A Living Engineering Archive &amp; Time Capsule</title>
+  <meta name="description" content="Zero-CDN, offline-capable living engineering archive of 2026 featuring an interactive commit constellation, live GitHub importer, Solana SPL Memo v2 time-capsule seal, and generative museum poster exporter." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to exhibition content</a>
+
+  <header class="masthead" role="banner">
+    <div class="container masthead-inner">
+      <div class="masthead-brand">
+        <span class="hanko-seal" aria-hidden="true">26</span>
+        <div class="brand-copy">
+          <span class="brand-title">FOLIO // 2026</span>
+          <span class="brand-sub">EDITION MMXXVI &middot; ZERO-CDN LIVING ARCHIVE</span>
+        </div>
+      </div>
+      <nav class="masthead-nav" aria-label="Exhibition plates">
+        <a href="#plate-constellation">I. Constellation</a>
+        <a href="#plate-catalog">II. Catalog</a>
+        <a href="#plate-capsule">III. Time Capsule</a>
+        <a href="#plate-poster">IV. Broadsheet Poster</a>
+      </nav>
+      <div class="masthead-controls" role="group" aria-label="Display preferences">
+        <button id="btn-theme" type="button" class="ctrl-pill" aria-pressed="false" title="Switch Archival Linen and Observatory Slate">
+          <span class="ctrl-dot" aria-hidden="true"></span>
+          <span id="theme-label">Linen Mode</span>
+        </button>
+        <button id="btn-motion" type="button" class="ctrl-pill" aria-pressed="false" title="Toggle reduced motion">
+          <span id="motion-label">Motion: On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <section class="cover-spread" aria-labelledby="hero-title">
+      <div class="cover-editorial">
+        <p class="kicker">
+          <span>VOL. MMXXVI &middot; ISSUE XII</span>
+          <span aria-hidden="true">/</span>
+          <span id="source-badge" class="source-badge">Verified 2026 Primary Archive (@NGrey9)</span>
+        </p>
+        <h1 id="hero-title" class="hero-title">The 2026 Engineering Folio</h1>
+        <p id="hero-byline" class="hero-byline">Thanh Nhan Nguyen (<span class="mono">@NGrey9</span>) &mdash; Independent Security &amp; Full-Stack Engineer &middot; NhanNT Studio</p>
+        <blockquote id="hero-thesis" class="hero-thesis">
+          In 2026 I stopped shipping black-box wrappers and focused on local-first, zero-dependency developer tools: static security scanners for MCP and PostgreSQL RLS, real-time voice guardrails, Solana pre-flight auditors, and 81 self-contained browser labs you can audit in one tab.
+        </blockquote>
+        <dl class="specimen-stats" id="specimen-stats" aria-label="Archive summary metrics">
+          <div class="stat-cell"><dt>Exhibition Plates</dt><dd id="stat-plates">16</dd></div>
+          <div class="stat-cell"><dt>Public 2026 Repos</dt><dd id="stat-repos">65</dd></div>
+          <div class="stat-cell"><dt id="stat-third-label">Live Browser Labs</dt><dd id="stat-labs">81</dd></div>
+          <div class="stat-cell"><dt>External CDNs</dt><dd id="stat-cdns">0</dd></div>
+        </dl>
+      </div>
+
+      <aside class="loader-cabinet" aria-labelledby="loader-heading">
+        <div class="cabinet-header">
+          <span class="mono-tag">INTERACTIVE IMPORTER</span>
+          <h2 id="loader-heading">Make This Archive Yours</h2>
+          <p class="cabinet-desc">Explore Thanh&rsquo;s verified 2026 archive or enter any public GitHub handle to generate your own constellation, Solana time-capsule seal, and printable poster &mdash; 100% client-side.</p>
+        </div>
+        <form id="github-form" class="github-form" novalidate>
+          <label for="github-handle" class="field-label">Public GitHub Handle</label>
+          <div class="input-row">
+            <input id="github-handle" name="handle" type="text" autocomplete="username" placeholder="e.g. NGrey9, torvalds, sindresorhus" maxlength="39" spellcheck="false" />
+            <button id="btn-load-github" type="submit" class="btn-primary">Load 2026</button>
+          </div>
+        </form>
+        <div class="preset-group">
+          <span class="field-label">Instant Offline Editions</span>
+          <div class="chip-row" role="group" aria-label="Sample archive editions">
+            <button type="button" class="chip-btn is-active" data-preset="ngrey9">@NGrey9 (Real 2026)</button>
+            <button type="button" class="chip-btn" data-preset="systems">Systems Sample</button>
+            <button type="button" class="chip-btn" data-preset="maintainer">OSS Sample</button>
+          </div>
+        </div>
+        <div class="io-actions" role="group" aria-label="Portable archive import and export">
+          <label class="btn-secondary file-trigger" for="json-file-input">Import JSON<input id="json-file-input" type="file" accept=".json,application/json" class="sr-only" /></label>
+          <button id="btn-export-json" type="button" class="btn-secondary">Export JSON</button>
+          <button id="btn-export-csv" type="button" class="btn-secondary">OWASP CSV</button>
+        </div>
+        <p id="loader-status" class="status-line" role="status" aria-live="polite">Ready &middot; Viewing verified 2026 archive for @NGrey9. Zero telemetry, zero API key required.</p>
+      </aside>
+    </section>
+
+    <section id="plate-constellation" class="exhibition-plate" aria-labelledby="constellation-heading">
+      <div class="plate-head">
+        <div>
+          <span class="plate-num">PLATE I // LIVING TIMELINE</span>
+          <h2 id="constellation-heading">2026 Commit Constellation &amp; Orbital Cadence</h2>
+        </div>
+        <p class="plate-caption">Select any star node by mouse or keyboard (<kbd>Tab</kbd>, <kbd>ArrowLeft</kbd>/<kbd>ArrowRight</kbd>, <kbd>Enter</kbd>) to inspect its thesis and field note.</p>
+      </div>
+      <div class="filter-toolbar">
+        <div class="discipline-filters" id="discipline-filters" role="group" aria-label="Filter by discipline">
+          <button type="button" class="filter-pill is-active" data-discipline="all">All Plates</button>
+          <button type="button" class="filter-pill" data-discipline="appsec">AppSec &amp; MCP</button>
+          <button type="button" class="filter-pill" data-discipline="solana">Solana &amp; Ledgers</button>
+          <button type="button" class="filter-pill" data-discipline="voice-ai">Voice &amp; Agentic AI</button>
+          <button type="button" class="filter-pill" data-discipline="labs">Interactive Labs</button>
+          <button type="button" class="filter-pill" data-discipline="compliance">Compliance &amp; Infra</button>
+        </div>
+        <div class="search-box">
+          <label for="catalog-search" class="sr-only">Filter plates by keyword</label>
+          <input id="catalog-search" type="search" placeholder="Filter by repo, language, or tag..." maxlength="64" autocomplete="off" />
+        </div>
+      </div>
+      <div class="constellation-stage"><div id="constellation-mount" class="svg-scroll-frame"></div></div>
+      <article id="specimen-inspector" class="specimen-inspector" aria-live="polite" aria-label="Selected artifact details"></article>
+      <div class="rhythm-stage"><div id="rhythm-mount" class="svg-scroll-frame"></div></div>
+    </section>
+
+    <section id="plate-catalog" class="exhibition-plate" aria-labelledby="catalog-heading">
+      <div class="plate-head">
+        <div>
+          <span class="plate-num">PLATE II // ARCHIVAL INDEX</span>
+          <h2 id="catalog-heading">Curated Specimen Plates &amp; Field Notes</h2>
+        </div>
+        <p id="catalog-count" class="plate-count" aria-live="polite">Showing 16 of 16 plates</p>
+      </div>
+      <div id="catalog-grid" class="catalog-grid"></div>
+      <details class="composer-drawer" id="moment-drawer">
+        <summary class="drawer-summary">
+          <span>+ Catalog Your Own 2026 Moment (Non-GitHub Milestones Welcome)</span>
+          <span class="mono-tag">UPDATES CONSTELLATION &amp; POSTER LIVE</span>
+        </summary>
+        <form id="moment-form" class="moment-form">
+          <div class="form-grid">
+            <div><label for="moment-title" class="field-label">Milestone Title *</label><input id="moment-title" type="text" required maxlength="72" placeholder="e.g. First Rust CLI or Talk" /></div>
+            <div>
+              <label for="moment-month" class="field-label">Month (2026)</label>
+              <select id="moment-month">
+                <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+                <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+                <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+                <option value="10">October</option><option value="11">November</option><option value="12" selected>December</option>
+              </select>
+            </div>
+            <div>
+              <label for="moment-discipline" class="field-label">Discipline Track</label>
+              <select id="moment-discipline">
+                <option value="appsec">AppSec &amp; MCP</option><option value="solana">Solana &amp; Ledgers</option>
+                <option value="voice-ai">Voice &amp; Agentic AI</option><option value="labs">Interactive Labs</option>
+                <option value="compliance">Compliance &amp; Infra</option>
+              </select>
+            </div>
+            <div><label for="moment-lang" class="field-label">Language / Medium</label><input id="moment-lang" type="text" maxlength="24" value="TypeScript" /></div>
+          </div>
+          <div class="form-grid-two">
+            <div><label for="moment-summary" class="field-label">What Shipped *</label><input id="moment-summary" type="text" required maxlength="240" placeholder="Concrete summary of what you built or learned" /></div>
+            <div><label for="moment-note" class="field-label">Honest Field Note</label><input id="moment-note" type="text" maxlength="240" placeholder="What broke, surprised you, or changed your habits?" /></div>
+          </div>
+          <div class="form-footer">
+            <div class="url-field"><label for="moment-url" class="field-label">Optional Reference URL (https://)</label><input id="moment-url" type="url" maxlength="200" placeholder="https://github.com/..." /></div>
+            <button type="submit" class="btn-primary">Add to 2026 Folio</button>
+          </div>
+        </form>
+      </details>
+    </section>
+
+    <section id="plate-capsule" class="exhibition-plate" aria-labelledby="capsule-heading">
+      <div class="plate-head">
+        <div>
+          <span class="plate-num">PLATE III // TIME CAPSULE &amp; ATTESTATION</span>
+          <h2 id="capsule-heading">2027 Sealed Intentions, Solana SPL Memo v2 &amp; Curatorial Notes</h2>
+        </div>
+        <div class="capsule-tabs" role="tablist" aria-label="Time capsule perspective">
+          <button id="tab-intentions" type="button" role="tab" aria-selected="true" aria-controls="panel-intentions" class="tab-btn is-active">2027 Sealed Intentions</button>
+          <button id="tab-principles" type="button" role="tab" aria-selected="false" aria-controls="panel-principles" class="tab-btn">2026 Earned Principles</button>
+        </div>
+      </div>
+
+      <div class="capsule-layout">
+        <div class="capsule-column">
+          <div id="panel-intentions" role="tabpanel" aria-labelledby="tab-intentions" class="card-panel">
+            <div class="panel-top-row">
+              <h3>Commitments Sealed for 2027</h3>
+              <label class="unlock-picker"><span class="mono-label">Unlock Date</span>
+                <select id="unlock-year-select"><option value="2027-12-31">2027-12-31</option><option value="2028-01-01">2028-01-01</option><option value="2030-01-01">2030-01-01</option></select>
+              </label>
+            </div>
+            <ol id="intentions-list" class="editorial-list"></ol>
+            <form id="intention-form" class="inline-add-form">
+              <label for="intention-input" class="sr-only">Add a 2027 intention</label>
+              <input id="intention-input" type="text" maxlength="180" placeholder="Write a concrete 2027 goal to include in your SHA-256 seal..." />
+              <button type="submit" class="btn-secondary">Seal Goal</button>
+            </form>
+          </div>
+
+          <div id="panel-principles" role="tabpanel" aria-labelledby="tab-principles" class="card-panel" hidden>
+            <h3>Engineering Principles Earned in 2026</h3>
+            <ol id="principles-list" class="editorial-list"></ol>
+          </div>
+
+          <div class="card-panel curator-panel">
+            <span class="mono-tag" id="curator-mode-badge">LOCAL DETERMINISTIC CURATOR</span>
+            <h3 id="curator-headline">Curatorial Monograph Note</h3>
+            <p id="curator-essay" class="curator-essay"></p>
+            <p id="curator-prompt" class="curator-prompt"></p>
+            <details class="ai-drawer">
+              <summary class="ai-summary">Optional: Enhance with Google AI Studio (BYOK Gemini 2.5 Flash &mdash; Zero Key Wall)</summary>
+              <div class="ai-body">
+                <p class="small-note">Everything above runs 100% offline. Optional BYOK: paste a free Google AI Studio key (kept strictly in memory, sent via <code>x-goog-api-key</code> to <code>generativelanguage.googleapis.com</code>, never saved).</p>
+                <div class="input-row">
+                  <label for="gemini-key" class="sr-only">Google AI Studio API Key</label>
+                  <input id="gemini-key" type="password" autocomplete="off" placeholder="Optional Google AI Studio key (AIza...)" maxlength="128" />
+                  <button id="btn-run-gemini" type="button" class="btn-secondary">Synthesize</button>
+                </div>
+                <p id="gemini-status" class="status-line" role="status" aria-live="polite"></p>
+                <details class="prompt-preview-box"><summary>Inspect exact structured JSON prompt before sending</summary><pre id="gemini-prompt-preview" class="code-pre"></pre></details>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="capsule-column">
+          <div class="card-panel solana-panel">
+            <div class="panel-top-row">
+              <div>
+                <span class="mono-tag">SOLANA SPL MEMO v2 &middot; $0 DEVNET SEAL</span>
+                <h3>Tamper-Evident Archive Proof</h3>
+              </div>
+              <span class="seal-stamp" aria-hidden="true">SHA-256</span>
+            </div>
+            <p class="small-note">Every edit updates this deterministic Web Crypto <strong>SHA-256</strong> digest and encodes a zero-dependency binary Solana Legacy wire message targeting <code>MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr</code>. No private keys requested.</p>
+            <div class="digest-grid">
+              <div class="digest-item"><span class="mono-label">Canonical SHA-256 Fingerprint</span><code id="capsule-sha256" class="mono-code">Computing...</code></div>
+              <div class="digest-item"><span class="mono-label">SPL Memo v2 Attestation Payload</span><code id="capsule-memo" class="mono-code">FOLIO2026|v1|...</code></div>
+              <div class="digest-item"><span class="mono-label">Unsigned Legacy Wire Message (Base64)</span><code id="capsule-wire" class="mono-code mono-truncate">Building...</code></div>
+            </div>
+            <div class="solana-btn-row">
+              <button id="btn-devnet-beacon" type="button" class="btn-primary">Query Live Devnet Slot</button>
+              <button id="btn-copy-cli" type="button" class="btn-secondary">Copy $0 Devnet CLI Cmd</button>
+              <button id="btn-wallet-seal" type="button" class="btn-secondary">Check Browser Wallet</button>
+            </div>
+            <pre id="solana-cli-preview" class="code-pre" aria-label="Solana Devnet CLI memo command"></pre>
+            <p id="solana-status" class="status-line" role="status" aria-live="polite">Local deterministic SHA-256 + SPL Memo v2 wire encoder active.</p>
+
+            <hr class="hairline-sep" />
+            <div class="solana-tools-grid">
+              <form id="verify-tx-form" class="mini-form" novalidate>
+                <label for="solana-tx-sig" class="field-label">Verify On-Chain Devnet Memo Signature</label>
+                <div class="input-row">
+                  <input id="solana-tx-sig" type="text" placeholder="Paste 64-byte Base58 Devnet tx signature..." maxlength="96" spellcheck="false" />
+                  <button type="submit" class="btn-secondary">Verify Tx</button>
+                </div>
+                <p id="verify-tx-status" class="status-line" role="status" aria-live="polite"></p>
+              </form>
+              <form id="inspect-addr-form" class="mini-form" novalidate>
+                <label for="solana-addr-input" class="field-label">Fold a Public Solana Address&rsquo;s 2026 Activity</label>
+                <div class="input-row">
+                  <input id="solana-addr-input" type="text" placeholder="Paste 32-byte Base58 public address..." maxlength="48" spellcheck="false" />
+                  <select id="solana-cluster-select" aria-label="Solana cluster"><option value="devnet">Devnet</option><option value="mainnet">Mainnet</option></select>
+                  <button type="submit" class="btn-secondary">Inspect</button>
+                </div>
+                <div id="inspect-addr-status" class="status-line" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plate-poster" class="exhibition-plate" aria-labelledby="poster-heading">
+      <div class="plate-head">
+        <div>
+          <span class="plate-num">PLATE IV // PRINT BROADSHEET</span>
+          <h2 id="poster-heading">Generative 2026 Archival Keepsake Poster</h2>
+        </div>
+        <p class="plate-caption">Export a crisp 1200 &times; 1600 standalone SVG or retina PNG print of your 2026 archive &mdash; 100% client-side, zero watermarks, WCAG 2.1 AAA palettes.</p>
+      </div>
+      <div class="poster-studio">
+        <div class="poster-controls card-panel">
+          <div class="control-block">
+            <span class="field-label">Museum Print Palette (WCAG AAA)</span>
+            <div class="palette-group" id="poster-palette-group" role="group" aria-label="Poster color palette">
+              <button type="button" class="palette-btn is-active" data-palette="cotton"><span class="swatch swatch-cotton" aria-hidden="true"></span><span>Archival Cotton</span></button>
+              <button type="button" class="palette-btn" data-palette="observatory"><span class="swatch swatch-observatory" aria-hidden="true"></span><span>Observatory Blueprint</span></button>
+              <button type="button" class="palette-btn" data-palette="botanical"><span class="swatch swatch-botanical" aria-hidden="true"></span><span>Botanical Monograph</span></button>
+            </div>
+          </div>
+          <div class="control-block">
+            <label for="poster-density" class="field-label">Catalog Density</label>
+            <select id="poster-density">
+              <option value="highlights">Signature Highlights (Top 6 Plates)</option>
+              <option value="full">Full Year Index (Top 10 Plates)</option>
+            </select>
+          </div>
+          <div class="control-block">
+            <label class="checkbox-row"><input id="poster-seal-toggle" type="checkbox" checked /><span>Include 2027 Sealed Intention &amp; SHA-256 / Solana Memo Stamp</span></label>
+          </div>
+          <div class="poster-export-actions">
+            <button id="btn-download-svg" type="button" class="btn-primary">Download Print SVG</button>
+            <button id="btn-download-png" type="button" class="btn-secondary">Download 1200&times;1600 PNG</button>
+          </div>
+          <p id="poster-status" class="status-line" role="status" aria-live="polite">Live vector preview synchronized with active archive.</p>
+        </div>
+        <div class="poster-gallery-stage" aria-label="Live archival poster preview">
+          <div id="poster-preview-mount" class="poster-frame"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">FOLIO // 2026 &mdash; Built by Thanh Nhan Nguyen (<a href="https://github.com/NGrey9" target="_blank" rel="noopener noreferrer">@NGrey9</a>)</p>
+        <p class="footer-sub">Zero external CDNs &middot; Zero trackers &middot; WCAG 2.1 AAA (&ge; 7.5:1) &middot; MIT Licensed &middot; DEV New Year Challenge.</p>
+      </div>
+      <div class="footer-meta mono">EDITION MMXXVI &middot; OFFLINE-READY</div>
+    </div>
+  </footer>
+  <script type="module" src="./js/app.mjs"></script>
+</body>
+</html>

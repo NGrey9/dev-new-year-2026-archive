@@ -1,0 +1,16 @@
+{
+  "name": "folio-2026-engineering-archive",
+  "version": "1.0.0",
+  "description": "FOLIO // 2026 — A zero-dependency, offline-capable living engineering archive, interactive commit constellation, Solana SPL Memo v2 time-capsule seal, and generative museum broadsheet poster exporter built for the DEV New Year Challenge.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Thanh Nhan Nguyen (NGrey9 / NhanNT Studio)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-docs.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "verify": "node scripts/sync-docs.mjs && node --test \"tests/*.test.mjs\""
+  }
+}
